@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import { Bot, LayoutDashboard, PiggyBank } from "lucide-react";
+import { LayoutDashboard, PiggyBank } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { TelegramLinkCard } from "@/features/telegram/components/telegram-link-card";
+import { getTelegramLink } from "@/features/telegram/queries";
 import { requireUser } from "@/lib/auth/dal";
+import { publicEnv } from "@/lib/env";
 
 export const metadata: Metadata = { title: "Inicio" };
 
 const NEXT_STEPS = [
-  { icon: Bot, title: "Vincular Telegram", text: "Muy pronto podrás conectar el bot para enviar tus comprobantes." },
   { icon: LayoutDashboard, title: "Tus movimientos", text: "Aquí verás tus gastos e ingresos del mes." },
   { icon: PiggyBank, title: "Presupuestos y metas", text: "Organiza tu dinero con el método 50/30/20." },
 ];
@@ -15,6 +17,7 @@ const NEXT_STEPS = [
 export default async function DashboardPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const [user, params] = await Promise.all([requireUser(), searchParams]);
   const firstName = user.fullName.split(/\s+/)[0];
+  const telegram = await getTelegramLink(user.id);
 
   return (
     <div className="grid gap-8">
@@ -30,9 +33,10 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       )}
       <div className="grid gap-1">
         <h1 className="text-2xl font-semibold tracking-tight">Hola, {firstName} 👋</h1>
-        <p className="text-muted-foreground">Esto es lo que viene para tu cuenta.</p>
+        <p className="text-muted-foreground">Registra tus movimientos desde Telegram.</p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <TelegramLinkCard initial={telegram} botUsername={publicEnv.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME} />
+      <div className="grid gap-4 sm:grid-cols-2">
         {NEXT_STEPS.map(({ icon: Icon, title, text }) => (
           <Card key={title}>
             <CardHeader>
