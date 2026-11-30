@@ -7,7 +7,7 @@ import {
   lastActiveCookieOptions,
 } from "@/lib/session-inactivity";
 
-const PRIVATE_PREFIXES = ["/dashboard", "/cuenta", "/admin"];
+const PRIVATE_PREFIXES = ["/dashboard", "/movimientos", "/cuenta", "/admin"];
 const GUEST_ONLY = ["/login", "/registro", "/recuperar"];
 
 const matches = (path: string, prefixes: string[]) =>
