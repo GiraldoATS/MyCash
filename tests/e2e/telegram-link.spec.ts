@@ -40,6 +40,8 @@ test("HU-1 / HU-7: link and unlink Telegram from the web", async ({ page, reques
   await page.getByLabel("Contraseña", { exact: true }).fill(USER.password);
   await page.getByRole("button", { name: "Iniciar sesión" }).click();
   await page.waitForURL(/\/dashboard/);
+  // The dashboard hides the card once linked; "Mi cuenta" always shows it.
+  await page.goto("/cuenta");
 
   await page.getByRole("button", { name: "Vincular Telegram" }).click();
   const deepLink = page.getByTestId("telegram-deep-link");

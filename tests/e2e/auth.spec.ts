@@ -157,8 +157,7 @@ test("HU-5.1 / 5.2: edit name and change password", async ({ page }) => {
 test("HU-2.4: logout ends the session", async ({ page }) => {
   await login(page, USER.email, USER.password);
   await page.waitForURL(/\/dashboard/);
-  await page.getByRole("button", { name: "Menú de usuario" }).click();
-  await page.getByRole("menuitem", { name: "Cerrar sesión" }).click();
+  await page.getByRole("button", { name: "Cerrar sesión" }).first().click();
   await expect(page).toHaveURL(/\/login$/);
   await page.goto("/dashboard");
   await expect(page).toHaveURL(/\/login/);
