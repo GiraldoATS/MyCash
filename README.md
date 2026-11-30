@@ -1,12 +1,12 @@
 # MyCash 💸
 
-App de finanzas personales que registra tus movimientos a partir de **comprobantes de pago enviados a un bot de Telegram** y los muestra en un **dashboard web** para administrar ingresos, gastos, presupuestos y metas. Funciona en espacios personales y familiares.
+App de finanzas personales que registra tus movimientos a partir de **comprobantes de pago enviados a un bot de Telegram** y los muestra en un **dashboard web** para administrar ingresos, gastos, presupuestos y metas. Cada persona tiene su propia cuenta individual.
 
-> **Estado:** Fase 0, que define los fundamentos y la constitución. Todavía no hay código de la aplicación.
+> **Estado:** Feature 001 (autenticación e invitaciones) en especificación. Todavía no hay código de la aplicación.
 
 ## Principios
 - **Costo $0:** solo usa planes gratuitos, sin tarjeta de crédito y con límites fijos que se detienen en vez de cobrar.
-- **Privacidad:** los datos financieros no se envían a proveedores que entrenen con ellos, las imágenes no se guardan y cada espacio está aislado con Row Level Security.
+- **Privacidad:** los datos financieros no se envían a proveedores que entrenen con ellos, las imágenes no se guardan y cada cuenta está aislada con Row Level Security.
 - **Spec-Driven Development:** no se escribe código sin una especificación aprobada.
 
 Ver [la constitución](.specify/memory/constitution.md).
@@ -47,3 +47,6 @@ Flujo por feature: **Spec → Clarificar → Plan → Tasks → Implementar → 
 
 ## Roadmap
 Ver [specs/ROADMAP.md](specs/ROADMAP.md).
+
+## Licencia
+[MIT](LICENSE)
