@@ -2,7 +2,7 @@
 
 App de finanzas personales que registra tus movimientos a partir de **comprobantes de pago enviados a un bot de Telegram** y los muestra en un **dashboard web** para administrar ingresos, gastos, presupuestos y metas. Cada persona tiene su propia cuenta individual.
 
-> **Estado:** ✅ 001 (cuentas e invitaciones) · ✅ 002 (bot de Telegram) · ✅ 003 (lectura de comprobantes). Siguiente: 004, dashboard y rediseño del front.
+> **Estado:** ✅ 001 (cuentas e invitaciones) · ✅ 002 (bot de Telegram) · ✅ 003 (lectura de comprobantes) · ✅ 004 (dashboard, movimientos y rediseño). Siguiente: 005, presupuestos y gastos fijos.
 
 ## Principios
 - **Costo $0:** solo usa planes gratuitos, sin tarjeta de crédito y con límites fijos que se detienen en vez de cobrar.
