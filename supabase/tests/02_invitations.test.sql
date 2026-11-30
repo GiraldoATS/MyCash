@@ -73,8 +73,9 @@ select throws_ok($$ select public.reserve_invitation('MYC-BBBB-BBBB') $$,
   'P0001', 'invalid_code', 'A revoked code is rejected');
 
 -- ---- Capacity --------------------------------------------------------------
--- 3 registered users; with max_users = 4 there is room for exactly one more seat.
-update public.app_settings set max_users = 4;
+-- Works with pre-existing data: N registered users, pending codes are revoked first.
+update public.invitations set status = 'revoked' where status = 'available';
+update public.app_settings set max_users = (select count(*) from public.profiles) + 1;
 insert into public.invitations (code) values ('MYC-DDDD-DDDD');
 
 select tests.authenticate_as('00000000-0000-0000-0000-00000000000a');
@@ -82,11 +83,11 @@ select throws_ok($$ select public.create_invitation('MYC-EEEE-EEEE') $$,
   'P0001', 'no_seats', 'Cannot create codes when users + pending codes reach the cap');
 reset role;
 
-update public.app_settings set max_users = 3;
+update public.app_settings set max_users = (select count(*) from public.profiles);
 select throws_ok($$ select public.reserve_invitation('MYC-DDDD-DDDD') $$,
   'P0001', 'capacity_full', 'Registration is blocked when the cap is reached');
 
-update public.app_settings set max_users = 4;
+update public.app_settings set max_users = (select count(*) from public.profiles) + 1;
 select lives_ok($$ select public.reserve_invitation('MYC-DDDD-DDDD') $$,
   'Registration works while there is room');
 

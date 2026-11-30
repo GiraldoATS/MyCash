@@ -62,7 +62,8 @@ select is(
   0, 'Deleting the auth user deletes the profile'
 );
 
--- The last admin cannot be deleted
+-- The last admin cannot be deleted (demote any pre-existing admins inside this rolled-back transaction)
+update public.profiles set role = 'user' where id <> '00000000-0000-0000-0000-00000000000a';
 select throws_ok(
   $$ delete from auth.users where id = '00000000-0000-0000-0000-00000000000a' $$,
   'P0001', 'last_admin', 'The last admin cannot be deleted'

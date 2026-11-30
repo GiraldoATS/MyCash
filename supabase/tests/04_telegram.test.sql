@@ -46,7 +46,7 @@ select throws_ok($$ select public.link_telegram(repeat('b', 64), 333, 333, 'x') 
 select tests.authenticate_as('00000000-0000-0000-0000-00000000000a');
 delete from public.telegram_links;
 reset role;
-select is((select count(*)::int from public.telegram_links), 0, 'Ana can unlink her own Telegram');
+select is((select count(*)::int from public.telegram_links where user_id = '00000000-0000-0000-0000-00000000000a'), 0, 'Ana can unlink her own Telegram');
 
 select * from finish();
 rollback;
