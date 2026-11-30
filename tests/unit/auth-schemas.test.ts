@@ -45,7 +45,8 @@ describe("registerSchema (HU-1)", () => {
   });
 
   it("requires accepting the privacy policy (RF-007)", () => {
-    const { acceptPrivacy: _omit, ...rest } = validRegistration;
+    const rest: Partial<typeof validRegistration> = { ...validRegistration };
+    delete rest.acceptPrivacy;
     expect(registerSchema.safeParse(rest).success).toBe(false);
   });
 
