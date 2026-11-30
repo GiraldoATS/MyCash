@@ -111,6 +111,8 @@ beforeAll(async () => {
     await db.from("profiles").insert({ id: data.user.id, full_name: name === "ana" ? "Ana Gómez" : "Beto", privacy_accepted_at: new Date().toISOString() });
   }
   await db.from("telegram_links").delete().in("telegram_user_id", Object.values(TG));
+  // Fixed Telegram ids: clear the anti-spam window left by previous runs.
+  await db.from("telegram_updates").delete().in("telegram_user_id", Object.values(TG));
 });
 
 afterAll(async () => {
@@ -221,9 +223,9 @@ describe("bot", () => {
     expect(await transactionsOf(users.ana)).toHaveLength(before.length - 2);
   });
 
-  it("non-text messages are answered (until feature 003)", async () => {
+  it("images without the receipts module get the generic answer", async () => {
     await send(photo(TG.ana));
-    expect(lastText()).toContain("solo entiendo mensajes de texto");
+    expect(lastText()).toContain("Entiendo mensajes de texto");
   });
 
   it("anti-spam: more than 20 updates per minute are dropped with one warning", async () => {
