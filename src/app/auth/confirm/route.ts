@@ -1,5 +1,6 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
+import { sameOriginUrl } from "@/lib/request-url";
 import { safeRedirectPath } from "@/lib/safe-redirect";
 import { LAST_ACTIVE_COOKIE, lastActiveCookieOptions } from "@/lib/session-inactivity";
 import { createClient } from "@/lib/supabase/server";
@@ -25,16 +26,11 @@ export async function GET(request: NextRequest) {
     ok = !error;
   }
 
-  const url = request.nextUrl.clone();
-  url.search = "";
   if (!ok) {
-    url.pathname = "/recuperar";
-    url.searchParams.set("error", "enlace");
-    return NextResponse.redirect(url);
+    return NextResponse.redirect(sameOriginUrl(request, "/recuperar", { error: "enlace" }));
   }
 
-  url.pathname = next;
-  const response = NextResponse.redirect(url);
+  const response = NextResponse.redirect(sameOriginUrl(request, next));
   response.cookies.set(LAST_ACTIVE_COOKIE, String(Date.now()), lastActiveCookieOptions);
   return response;
 }

@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { sameOriginUrl } from "@/lib/request-url";
 import {
   LAST_ACTIVE_COOKIE,
   evaluateInactivity,
@@ -47,11 +48,7 @@ export async function updateSession(request: NextRequest) {
   const path = request.nextUrl.pathname;
 
   const redirectTo = (pathname: string, params?: Record<string, string>) => {
-    const url = request.nextUrl.clone();
-    url.pathname = pathname;
-    url.search = "";
-    for (const [k, v] of Object.entries(params ?? {})) url.searchParams.set(k, v);
-    const redirect = NextResponse.redirect(url);
+    const redirect = NextResponse.redirect(sameOriginUrl(request, pathname, params));
     // Keep refreshed/cleared auth cookies.
     for (const cookie of response.cookies.getAll()) redirect.cookies.set(cookie);
     return redirect;
