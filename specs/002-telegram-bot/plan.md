@@ -87,3 +87,10 @@ tests/e2e/telegram-link.spec.ts
 | Telegram reintenta si la respuesta tarda | Idempotencia por `update_id`; siempre se responde 200 |
 | La clave secreta salta RLS en el bot | Repositorio único con `userId` obligatorio y tests de ownership (CE-003) |
 | Frases que el parser no entiende | Respuesta con ejemplos; el set de pruebas crece con casos reales |
+
+## 8. Notas de implementación (2026-11-30)
+- En grammY 1.48 el tipo de `botInfo` es `BotFullInfo` (en versiones anteriores era `UserFromGetMe`).
+- `telegram_updates` guarda solo `update_id`, `telegram_user_id` y la hora de llegada, nunca el contenido (RF-004). Se purga a los 2 días.
+- El webhook queda fuera del `proxy` de sesión (no usa cookies) y se valida con `timingSafeEqual`.
+- Las variables del bot se validan de forma *lazy*, para que la web pueda construirse sin el bot configurado.
+- Las E2E y la CI usan un servidor falso de la API de Telegram (`tests/e2e/mock-telegram.mjs`) mediante `TELEGRAM_API_ROOT`.
