@@ -47,6 +47,8 @@ test("HU-1 / HU-7: link and unlink Telegram from the web", async ({ page, reques
   const href = (await deepLink.getAttribute("href"))!;
   expect(href).toMatch(/^https:\/\/t\.me\/\w+\?start=[A-Za-z0-9_-]{32}$/);
   const token = new URL(href).searchParams.get("start")!;
+  // Fallback for chats that already exist (Telegram does not resend the payload).
+  await expect(page.getByTestId("telegram-start-command")).toHaveText(`/start ${token}`);
 
   // Simulate the user pressing "Iniciar" in Telegram.
   const response = await request.post("/api/telegram/webhook", {

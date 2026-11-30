@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, ExternalLink, Loader2, Send } from "lucide-react";
+import { CheckCircle2, Copy, ExternalLink, Loader2, Send } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,6 +14,9 @@ import {
 import type { TelegramLinkStatus } from "@/features/telegram/queries";
 
 const dateFormat = new Intl.DateTimeFormat("es-CO", { dateStyle: "long", timeZone: "America/Bogota" });
+
+/** Fallback when Telegram opens an existing chat without sending the deep-link payload. */
+const startCommand = (url: string) => `/start ${new URL(url).searchParams.get("start") ?? ""}`;
 
 export function TelegramLinkCard({ initial, botUsername }: { initial: TelegramLinkStatus; botUsername?: string }) {
   const router = useRouter();
@@ -99,6 +102,27 @@ export function TelegramLinkCard({ initial, botUsername }: { initial: TelegramLi
               <Loader2 className="size-4 animate-spin" /> Pulsa <b>Iniciar</b> en el bot. Esta página se actualizará sola.
               El enlace vence en 10 minutos.
             </p>
+            <div className="bg-muted/50 grid gap-2 rounded-lg border p-3 text-sm">
+              <p>
+                ¿Ya tenías el chat abierto y no pasó nada? Copia este mensaje y envíaselo al bot:
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <code className="bg-background rounded px-2 py-1 font-mono text-xs break-all" data-testid="telegram-start-command">
+                  {startCommand(link.url)}
+                </code>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={async () => {
+                    await navigator.clipboard.writeText(startCommand(link.url));
+                    toast.success("Copiado. Pégalo en el chat del bot.");
+                  }}
+                >
+                  <Copy /> Copiar
+                </Button>
+              </div>
+            </div>
           </div>
         ) : (
           <Button onClick={generate} disabled={pending || !botUsername} className="sm:w-fit">
