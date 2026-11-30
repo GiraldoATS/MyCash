@@ -1,6 +1,6 @@
 # Plan: 001 Autenticación e invitaciones
 
-**Spec:** [spec.md](./spec.md) · **Estado:** En revisión · **Fecha:** 2026-11-30
+**Spec:** [spec.md](./spec.md) · **Estado:** ✅ Aprobado (2026-11-30) · **Fecha:** 2026-11-30
 **Anexos:** [research.md](./research.md) · [data-model.md](./data-model.md)
 
 ## 1. Resumen técnico
@@ -83,7 +83,7 @@ Todas devuelven `{ ok: true, data } | { ok: false, error, fieldErrors? }`, y los
 │   ├── migrations/       0001_auth_invitations.sql
 │   ├── tests/            *.test.sql (pgTAP)
 │   └── seed.sql
-├── scripts/bootstrap-admin.ts   (crea el admin inicial por configuración, RF-011)
+├── scripts/bootstrap-admin.mts   (crea el admin inicial por configuración, RF-011)
 ├── tests/unit/
 ├── .github/workflows/ci.yml
 └── .env.example
@@ -111,4 +111,4 @@ Todas devuelven `{ ok: true, data } | { ok: false, error, fieldErrors? }`, y los
 - [ADR 0002: Registro solo desde el servidor con el registro público de Supabase desactivado](../../docs/adr/0002-server-side-signup.md)
 
 ## 10. Pendiente de contenido (no bloquea)
-Para la página `/privacidad` (Ley 1581): ¿qué **nombre** y qué **email de contacto** se publican como responsable del tratamiento de datos?
+Página `/privacidad` (Ley 1581): el **nombre** y el **email de contacto** del responsable se configuran con `NEXT_PUBLIC_PRIVACY_CONTROLLER_NAME` y `NEXT_PUBLIC_PRIVACY_CONTACT_EMAIL`. Falta que el dueño del producto los defina antes del despliegue (feature 009).

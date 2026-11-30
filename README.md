@@ -2,7 +2,7 @@
 
 App de finanzas personales que registra tus movimientos a partir de **comprobantes de pago enviados a un bot de Telegram** y los muestra en un **dashboard web** para administrar ingresos, gastos, presupuestos y metas. Cada persona tiene su propia cuenta individual.
 
-> **Estado:** Feature 001 (autenticación e invitaciones) en especificación. Todavía no hay código de la aplicación.
+> **Estado:** ✅ Feature 001 (registro con invitación, login, recuperación de contraseña, cuenta y panel de invitaciones). Siguiente: 002, el bot de Telegram.
 
 ## Principios
 - **Costo $0:** solo usa planes gratuitos, sin tarjeta de crédito y con límites fijos que se detienen en vez de cobrar.
@@ -19,6 +19,50 @@ Ver [la constitución](.specify/memory/constitution.md).
 | Bot | Telegram Bot API (webhook) |
 | Lectura de comprobantes | Groq (modelo con visión), con respaldo de OCR local (Tesseract) y reglas para Bancolombia y Nequi |
 | UI | Tailwind CSS, shadcn/ui, Recharts |
+
+## Correr en local
+
+**Requisitos:** Node 24+, pnpm 11+ y Docker Desktop encendido.
+
+```bash
+pnpm install
+pnpm db:start                 # Supabase local en Docker; imprime las claves locales
+cp .env.example .env.local    # pega PUBLISHABLE_KEY y SECRET_KEY, y genera AUTH_ATTEMPTS_SECRET
+pnpm admin:bootstrap --email tu@correo.com --name "Tu Nombre"   # crea el admin inicial (una sola vez)
+pnpm dev                      # http://127.0.0.1:3000
+```
+
+| Herramienta local | URL |
+|---|---|
+| App | http://127.0.0.1:3000 |
+| Supabase Studio (base de datos) | http://127.0.0.1:54323 |
+| Mailpit (correos de recuperación) | http://127.0.0.1:54324 |
+
+### Pruebas
+| Comando | Qué prueba |
+|---|---|
+| `pnpm test` | Unitarias: códigos, contraseñas, límites de intentos, inactividad |
+| `pnpm test:db` | Base de datos (pgTAP): RLS, invitaciones de un solo uso, tope de usuarios |
+| `pnpm test:integration` | Registro completo contra Supabase local, incluida la carrera por un mismo código |
+| `pnpm test:e2e` | Navegador real (Playwright): todos los criterios de aceptación de la spec 001 |
+| `pnpm lint` · `pnpm typecheck` · `pnpm build` | Calidad y build |
+
+La CI de GitHub Actions corre todo esto en cada Pull Request.
+
+## Estructura
+```
+src/
+  app/            rutas: (public) login, registro, recuperar, restablecer, privacidad
+                         (private) dashboard, cuenta, admin/invitaciones
+  features/       lógica por dominio (auth, invitations): actions, schemas, components
+  lib/            supabase (clientes y proxy), auth (DAL, intentos), env, errores
+  proxy.ts        protege rutas y cierra la sesión tras 30 días sin uso
+supabase/
+  migrations/     esquema, RLS y funciones
+  tests/          pruebas pgTAP
+scripts/          bootstrap del admin
+tests/            unit, integration, e2e
+```
 
 ## Metodología: Spec-Driven Development (GitHub Spec Kit)
 ```

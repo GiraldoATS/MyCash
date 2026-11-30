@@ -42,3 +42,10 @@ Funciones de hasta 300 s; cron limitado (una vez al día según la página clás
 - https://supabase.com/docs/guides/auth/sessions
 - https://vercel.com/docs/plans/hobby
 - https://vercel.com/docs/cron-jobs/usage-and-pricing
+
+## R7. Hallazgos durante la implementación (2026-11-30)
+- **Next.js 16** trae `cacheComponents: true` por defecto. Se desactivó: todas las pantallas son privadas y por usuario, así que renderizar en cada petición es más simple y seguro.
+- **Supabase CLI 3.4** usa `supabase/config.jsonc` (ya no `config.toml`) y entrega claves `sb_publishable_…` y `sb_secret_…`.
+- **Redirecciones:** `request.nextUrl` puede devolver otro host (`localhost` en vez de `127.0.0.1`), y así se pierden las cookies de sesión. Las redirecciones se construyen con el header `Host` (`src/lib/request-url.ts`). Lo detectó la prueba E2E de recuperación de contraseña.
+- **Política de contraseñas:** Supabase `letters_digits` exige letras A–Z, así que la regla local usa `[A-Za-z]` para coincidir.
+- **Correo de recuperación:** el flujo PKCE genera un `token_hash` con prefijo `pkce_`, que `verifyOtp` acepta. Verificado de punta a punta con Mailpit.

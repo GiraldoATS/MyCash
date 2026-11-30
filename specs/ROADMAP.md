@@ -5,7 +5,7 @@ Cada feature tiene su carpeta `specs/NNN-nombre/` con `spec.md`, `plan.md` y `ta
 | # | Feature | Objetivo | Depende de | Estado |
 |---|---|---|---|---|
 | 000 | Constitución y fundamentos | Principios, plantillas, flujo de trabajo | — | ✅ Hecho |
-| 001 | Autenticación e invitaciones | Registro en la web con código de invitación, login con email y contraseña, recuperación de contraseña, gestión básica de códigos por el admin | 000 | En spec |
+| 001 | Autenticación e invitaciones | Registro en la web con código de invitación, login con email y contraseña, recuperación de contraseña, gestión básica de códigos por el admin | 000 | En PR |
 | 002 | Vinculación y núcleo del bot | Vincular la cuenta de Telegram con la web, comandos base, registro por texto | 001 | Pendiente |
 | 003 | Lectura de comprobantes | Foto → Groq → OCR de respaldo → confirmación con botones; Bancolombia y Nequi | 002 | Pendiente (necesita ejemplos en `samples/`) |
 | 004 | Movimientos y dashboard | Lista con filtros, edición, gráficas, resumen del mes | 001 | Pendiente |

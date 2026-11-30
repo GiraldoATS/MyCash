@@ -1,6 +1,6 @@
 # ADR 0002: Registro solo desde el servidor, con el registro público de Supabase desactivado
 
-**Fecha:** 2026-11-30 · **Estado:** Propuesta (se acepta con el plan 001)
+**Fecha:** 2026-11-30 · **Estado:** Aceptada (2026-11-30)
 
 ## Contexto
 El registro exige un código de invitación de un solo uso y un tope de 20 usuarios. La clave publicable de Supabase vive en el navegador: si el registro público está activo, cualquiera puede llamar `signUp` directamente y saltarse el código.
@@ -15,4 +15,4 @@ Opción 3. Se reserva el código, se crea el usuario con la Admin API y se confi
 
 ## Consecuencias
 - La clave secreta solo existe en el servidor (variable de entorno sin `NEXT_PUBLIC_`).
-- El admin inicial se crea con un script (`scripts/bootstrap-admin.ts`), no desde la interfaz.
+- El admin inicial se crea con un script (`scripts/bootstrap-admin.mts`), no desde la interfaz.
