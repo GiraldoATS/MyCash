@@ -16,7 +16,9 @@
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "admin:bootstrap": "tsx scripts/bootstrap-admin.mts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "bot:dev": "tsx scripts/bot-dev.mts",
+    "bot:set-webhook": "tsx scripts/bot-set-webhook.mts"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
