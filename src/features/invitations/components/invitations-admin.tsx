@@ -76,7 +76,7 @@ export function CreateInvitationForm({ siteUrl, disabled }: { siteUrl: string; d
       {code && (
         <div className="bg-muted/50 grid gap-3 rounded-lg border p-4">
           <p className="text-muted-foreground text-sm">Comparte este código. Sirve para una sola persona y vence en 7 días.</p>
-          <p className="font-mono text-2xl font-semibold tracking-widest">{code}</p>
+          <p data-testid="new-invitation-code" className="font-mono text-2xl font-semibold tracking-widest">{code}</p>
           <div className="flex flex-wrap gap-2">
             <CopyButton value={code} label="Copiar código" icon={Copy} />
             <CopyButton value={`${siteUrl}/registro?codigo=${code}`} label="Copiar enlace de registro" icon={Link2} />
