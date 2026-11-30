@@ -4,7 +4,7 @@ import { telegramEnv } from "@/lib/env.server";
 import { getBot } from "@/features/telegram/server";
 import { isValidSecret, processUpdate } from "@/features/telegram/webhook";
 
-export const maxDuration = 30;
+export const maxDuration = 60;
 
 /** Telegram webhook (also fed by scripts/bot-dev.mts in local development). */
 export async function POST(request: NextRequest) {

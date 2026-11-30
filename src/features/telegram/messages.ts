@@ -12,11 +12,14 @@ export const HELP = [
   "• <code>+2.500.000 salario</code>  (el <b>+</b> lo marca como ingreso)",
   "• <code>me pagaron 1,3 millones</code>",
   "",
+  "📷 También puedes enviarme la <b>captura de tu comprobante</b> de Bancolombia o Nequi.",
+  "",
   "<b>Comandos</b>",
   "/hoy: movimientos de hoy",
   "/mes: resumen del mes",
   "/ultimos: últimos 5 movimientos",
   "/deshacer: borra tu último registro",
+  "/limite: comprobantes que te quedan hoy",
   "/desvincular: desconecta este Telegram",
   "/ayuda: este mensaje",
 ].join("\n");
@@ -40,7 +43,7 @@ export const NO_AMOUNT = [
 ].join("\n");
 
 export const OUT_OF_RANGE = "⚠️ El monto debe estar entre $1 y $999.999.999.";
-export const ONLY_TEXT = "📷 Por ahora solo entiendo mensajes de texto. Muy pronto podrás enviarme fotos de tus comprobantes.";
+export const ONLY_TEXT = "🤖 Entiendo mensajes de texto (ej. <code>almuerzo 25.000</code>) y capturas de comprobantes. Ese tipo de mensaje no lo puedo procesar.";
 export const TX_GONE = "Este movimiento ya no existe.";
 export const SLOW_DOWN = "⏳ Vas muy rápido. Espera un minuto y vuelve a intentarlo.";
 export const ERROR = "😕 Algo salió mal. Inténtalo de nuevo en un momento.";

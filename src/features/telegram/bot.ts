@@ -21,6 +21,7 @@ import {
 } from "./messages";
 import { parseEntry } from "./parse-entry";
 import { LinkError, type Account, type Repository } from "./repository";
+import { registerReceiptHandlers, type ReceiptDeps } from "@/features/receipts/bot-handlers";
 
 export type BotContext = Context & { account: Account | null };
 
@@ -31,12 +32,14 @@ export type BotDeps = {
   botInfo?: BotFullInfo;
   apiRoot?: string;
   now?: () => Date;
+  /** Feature 003. Without it, images get the "text only" answer. */
+  receipts?: ReceiptDeps;
 };
 
 const HTML = { parse_mode: "HTML" as const };
 const UNDO_WINDOW_MS = 24 * 60 * 60 * 1000;
 
-export function createBot({ token, repo, siteUrl, botInfo, apiRoot, now = () => new Date() }: BotDeps) {
+export function createBot({ token, repo, siteUrl, botInfo, apiRoot, now = () => new Date(), receipts }: BotDeps) {
   const bot = new Bot<BotContext>(token, { botInfo, client: apiRoot ? { apiRoot } : undefined });
   const today = () => todayInBogota(now());
 
@@ -167,6 +170,8 @@ export function createBot({ token, repo, siteUrl, botInfo, apiRoot, now = () => 
     await ctx.editMessageText(txSummary(tx, today(), "🗑️ <b>Movimiento eliminado</b>"), HTML);
   });
 
+  if (receipts) registerReceiptHandlers(bot, receipts, repo, now);
+
   bot.on("callback_query:data", (ctx) => ctx.answerCallbackQuery());
 
   // HU-4: free text → transaction.
@@ -195,7 +200,7 @@ export function createBot({ token, repo, siteUrl, botInfo, apiRoot, now = () => 
     await ctx.reply(txSummary(tx, today()) + note, { ...HTML, reply_markup: txKeyboard(tx.id) });
   });
 
-  bot.on("message", (ctx) => ctx.reply(ONLY_TEXT));
+  bot.on("message", (ctx) => ctx.reply(ONLY_TEXT, HTML));
 
   bot.catch(async (err) => {
     console.error("bot error", err.error);

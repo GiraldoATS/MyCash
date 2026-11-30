@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
     },
   },
   poweredByHeader: false,
+  // OCR fallback (feature 003) loads its wasm/worker files at runtime.
+  serverExternalPackages: ["tesseract.js"],
   async headers() {
     return [
       {
