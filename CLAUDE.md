@@ -7,3 +7,4 @@
 5. Git: rama por feature (`feat/NNN-*`), Conventional Commits en inglés y Pull Request hacia `main`.
 6. Nunca subas `samples/`, archivos `.env` ni datos reales.
 7. Costo cero: no agregues servicios que puedan generar cobros. Documenta los límites gratuitos en `docs/research/`.
+8. Lee también [AGENTS.md](AGENTS.md): esta versión de Next.js (16) tiene cambios incompatibles con versiones anteriores. Consulta `node_modules/next/dist/docs/` antes de escribir código.
