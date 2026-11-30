@@ -1,6 +1,6 @@
 # Spec: 002 Vinculación y núcleo del bot de Telegram
 
-**Rama:** `feat/002-telegram-bot` · **Estado:** En revisión (pendiente de aprobación) · **Fecha:** 2026-11-30
+**Rama:** `feat/002-telegram-bot` · **Estado:** ✅ Aprobada (2026-11-30) · **Fecha:** 2026-11-30
 **Depende de:** 001 (cuentas)
 
 ## 1. Contexto y objetivo
@@ -132,4 +132,4 @@ Telegram abre el bot ─► [Iniciar] ─► "¡Hola Ana! Tu cuenta quedó vincu
 - [x] Cada requisito es verificable
 - [x] Sin detalles de implementación
 - [x] Alineada con la constitución v1.1.0
-- [ ] **Aprobada por el dueño del producto**
+- [x] **Aprobada por el dueño del producto** (2026-11-30)
