@@ -2,7 +2,7 @@
 
 App de finanzas personales que registra tus movimientos a partir de **comprobantes de pago enviados a un bot de Telegram** y los muestra en un **dashboard web** para administrar ingresos, gastos, presupuestos y metas. Cada persona tiene su propia cuenta individual.
 
-> **Estado:** ✅ Feature 001 (registro con invitación, login, recuperación de contraseña, cuenta y panel de invitaciones). Siguiente: 002, el bot de Telegram.
+> **Estado:** ✅ 001 (cuentas e invitaciones) · ✅ 002 (bot de Telegram) · ✅ 003 (lectura de comprobantes). Siguiente: 004, dashboard y rediseño del front.
 
 ## Principios
 - **Costo $0:** solo usa planes gratuitos, sin tarjeta de crédito y con límites fijos que se detienen en vez de cobrar.
@@ -37,6 +37,24 @@ pnpm dev                      # http://127.0.0.1:3000
 | App | http://127.0.0.1:3000 |
 | Supabase Studio (base de datos) | http://127.0.0.1:54323 |
 | Mailpit (correos de recuperación) | http://127.0.0.1:54324 |
+
+### Bot de Telegram en local
+No hace falta exponer tu PC a internet: un script lee los mensajes del bot (*long polling*) y los envía a la app local.
+
+```bash
+pnpm dev        # terminal 1
+pnpm bot:dev    # terminal 2: escucha @tu_bot y reenvía a /api/telegram/webhook
+```
+
+Requiere en `.env.local`: `TELEGRAM_BOT_TOKEN` (de @BotFather), `TELEGRAM_WEBHOOK_SECRET` y `NEXT_PUBLIC_TELEGRAM_BOT_USERNAME`. En producción se usa `pnpm bot:set-webhook --url https://tu-app` (feature 009).
+
+### Comprobantes (feature 003)
+El bot lee capturas de Bancolombia y Nequi con **Groq** (si configuras `GROQ_API_KEY`) y, como respaldo, con **OCR local** (tesseract.js, gratis). Para probar la lectura con tus capturas de `samples/` (nunca se suben a GitHub):
+
+```bash
+pnpm receipts:check         # OCR + Groq si hay key
+pnpm receipts:check --ocr   # solo OCR local
+```
 
 ### Pruebas
 | Comando | Qué prueba |

@@ -63,6 +63,10 @@ jobs:
               "NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3000",
               `SUPABASE_SECRET_KEY=${s.SECRET_KEY}`,
               `AUTH_ATTEMPTS_SECRET=${secret}`,
+              "NEXT_PUBLIC_TELEGRAM_BOT_USERNAME=cash_gira_bot",
+              "TELEGRAM_BOT_TOKEN=123456:CI_FAKE_TOKEN_aaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              `TELEGRAM_WEBHOOK_SECRET=${secret}`,
+              "TELEGRAM_API_ROOT=http://127.0.0.1:3999",
             ].join("\n"));
           '
 
