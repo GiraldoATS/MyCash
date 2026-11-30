@@ -1,6 +1,6 @@
 # Spec: 001 Autenticación e invitaciones
 
-**Rama:** `feat/001-auth-invitations` · **Estado:** En revisión (pendiente de aprobación) · **Fecha:** 2026-11-30
+**Rama:** `feat/001-auth-invitations` · **Estado:** ✅ Aprobada (2026-11-30) · **Fecha:** 2026-11-30
 
 ## 1. Contexto y objetivo
 MyCash es de uso privado por invitación. El administrador (Brayan) genera **códigos de invitación**; quien recibe uno crea su **cuenta individual en la web** con email y contraseña. Esa cuenta es la que después se vincula con el bot de Telegram (feature 002). Así se controla quién usa la app y se mantiene dentro de los límites gratuitos (máximo 20 usuarios).
@@ -141,4 +141,4 @@ Cuenta creada (código consumido) ─► entra al dashboard
 - [x] Cada requisito es verificable
 - [x] Sin detalles de implementación
 - [x] Alineada con la constitución v1.1.0
-- [ ] **Aprobada por el dueño del producto**
+- [x] **Aprobada por el dueño del producto** (2026-11-30)
